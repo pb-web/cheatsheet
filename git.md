@@ -33,3 +33,33 @@ git commit --amend --no-edit
 ```sh
 git branch -m new-name
 ```
+
+## Check for whitespace issues
+
+Find trailing whitespace and other whitespace errors.
+
+```sh
+git diff --check          # Unstaged whitespace
+git diff --cached --check # Staged whitespace
+
+git config --global alias.branch-check "diff --check origin/main...HEAD"
+git branch-check          # Committed branch changes
+```
+
+## Duplicate filenames with different casing (Windows)
+
+```sh
+git ls-files ":(icase)*myfile*"
+git -c core.ignorecase=false rm --cached -- Myfile
+git -c core.ignorecase=false add -- MyFile
+```
+
+If unable to switch or pull, **save work first**:
+
+```sh
+git switch --discard-changes main
+git fetch origin
+git reset --hard origin/main
+```
+
+The reset also discards local commits on `main`. Create a new branch from updated `main`, then merge or cherry-pick your work.
