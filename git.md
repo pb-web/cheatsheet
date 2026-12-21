@@ -48,6 +48,8 @@ git branch-check          # Committed branch changes
 
 ## Duplicate filenames with different casing (Windows)
 
+Remove the duplicate with the wrong casing, then stage the correct file if needed:
+
 ```sh
 git ls-files ":(icase)*myfile*"
 git -c core.ignorecase=false rm --cached -- Myfile
